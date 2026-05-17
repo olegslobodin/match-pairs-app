@@ -1,0 +1,107 @@
+.level-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 24px;
+  text-align: center;
+  box-sizing: border-box;
+  animation: fadeIn 0.5s ease;
+}
+
+.complete-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  animation: bounce 0.6s ease;
+}
+
+.complete-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--tg-theme-text-color, #000);
+  margin: 0 0 8px;
+}
+
+.complete-stars {
+  font-size: 2rem;
+  margin-bottom: 4px;
+  letter-spacing: 4px;
+}
+
+.complete-score {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tg-theme-link-color, #2a7de1);
+  margin: 0 0 12px;
+}
+
+.complete-subtitle {
+  font-size: 0.95rem;
+  color: var(--tg-theme-hint-color, #999);
+  margin: 0 0 20px;
+}
+
+.key-reveal {
+  background: var(--tg-theme-secondary-bg-color, #f4f4f4);
+  border: 1px solid var(--tg-theme-section-separator-color, #e0e0e0);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  min-width: 200px;
+  max-width: 90%;
+  word-break: break-all;
+}
+
+.key-text {
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--tg-theme-accent-text-color, #3390ec);
+}
+
+.key-cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--tg-theme-accent-text-color, #3390ec);
+}
+
+.complete-button {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #fff);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.complete-button:active {
+  transform: scale(0.95);
+}
+
+.complete-menu-button {
+  background: transparent;
+  color: var(--tg-theme-link-color, #3390ec);
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

@@ -1,0 +1,148 @@
+.final-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 24px;
+  text-align: center;
+  box-sizing: border-box;
+  animation: fadeIn 0.6s ease;
+}
+
+.final-icon {
+  font-size: 4.5rem;
+  margin-bottom: 16px;
+  animation: trophy 0.8s ease;
+}
+
+.final-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--tg-theme-text-color, #000);
+  margin: 0 0 12px;
+}
+
+.final-total-score {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--tg-theme-link-color, #2a7de1);
+  margin: 0 0 12px;
+}
+
+.final-message {
+  font-size: 0.95rem;
+  color: var(--tg-theme-hint-color, #999);
+  margin: 0 0 24px;
+  max-width: 300px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.final-keys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 24px;
+}
+
+.key-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: revealKey 0.6s ease;
+}
+
+.key-field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tg-theme-subtitle-text-color, #999);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.key-field-box {
+  background: var(--tg-theme-secondary-bg-color, #f4f4f4);
+  border: 2px solid var(--tg-theme-accent-text-color, #3390ec);
+  border-radius: 12px;
+  padding: 14px 16px;
+  width: 100%;
+  word-break: break-all;
+}
+
+.key-field-text {
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tg-theme-text-color, #000);
+  line-height: 1.5;
+}
+
+.key-field-copy {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #fff);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  min-width: 120px;
+}
+
+.key-field-copy:active {
+  transform: scale(0.95);
+}
+
+.final-restart-button {
+  background: transparent;
+  color: var(--tg-theme-link-color, #3390ec);
+  border: none;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.final-challenge-button {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #fff);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  margin-bottom: 8px;
+}
+
+.final-challenge-button:active {
+  transform: scale(0.95);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes trophy {
+  0% { transform: scale(0) rotate(-20deg); }
+  60% { transform: scale(1.3) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes revealKey {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}

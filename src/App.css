@@ -1,0 +1,76 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: var(--tg-content-safe-area-inset-top, 0px);
+  padding-bottom: var(--tg-content-safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+
+/* Give-up confirmation overlay */
+.giveup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+.giveup-dialog {
+  background: var(--tg-theme-bg-color, #fff);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 300px;
+  width: 100%;
+  text-align: center;
+}
+
+.giveup-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--tg-theme-text-color, #000);
+  margin: 0 0 8px;
+}
+
+.giveup-message {
+  font-size: 0.9rem;
+  color: var(--tg-theme-hint-color, #999);
+  margin: 0 0 20px;
+  line-height: 1.4;
+}
+
+.giveup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.giveup-confirm {
+  background: var(--tg-theme-destructive-text-color, #e53935);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.giveup-cancel {
+  background: transparent;
+  color: var(--tg-theme-link-color, #3390ec);
+  border: none;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,67 @@
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 24px;
+  text-align: center;
+  box-sizing: border-box;
+  animation: fadeIn 0.5s ease;
+}
+
+.gameover-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+
+.gameover-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--tg-theme-destructive-text-color, #e53935);
+  margin: 0 0 8px;
+}
+
+.gameover-reason {
+  font-size: 1rem;
+  color: var(--tg-theme-hint-color, #999);
+  margin: 0 0 8px;
+}
+
+.gameover-level {
+  font-size: 0.9rem;
+  color: var(--tg-theme-subtitle-text-color, #aaa);
+  margin: 0 0 32px;
+}
+
+.gameover-button {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #fff);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 48px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.gameover-button:active {
+  transform: scale(0.95);
+}
+
+.gameover-menu-button {
+  background: transparent;
+  color: var(--tg-theme-link-color, #3390ec);
+  border: none;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

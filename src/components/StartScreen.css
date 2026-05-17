@@ -1,0 +1,130 @@
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 24px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.start-logo {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.start-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--tg-theme-text-color, #000);
+  margin: 0 0 12px;
+}
+
+.start-description {
+  font-size: 1rem;
+  color: var(--tg-theme-hint-color, #999);
+  margin: 0 0 24px;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.start-best-score {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tg-theme-link-color, #2a7de1);
+  margin: -16px 0 20px;
+}
+
+.start-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.rule {
+  font-size: 0.9rem;
+  color: var(--tg-theme-text-color, #333);
+}
+
+.start-error {
+  color: var(--tg-theme-destructive-text-color, #e53935);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  max-width: 280px;
+}
+
+.start-continue-button {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #fff);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 48px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  margin-bottom: 10px;
+}
+
+.start-continue-button:active {
+  transform: scale(0.95);
+}
+
+.start-button {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #fff);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 48px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.start-button:active {
+  transform: scale(0.95);
+}
+
+.start-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.start-or-create {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-or-text {
+  font-size: 0.85rem;
+  color: var(--tg-theme-hint-color, #999);
+}
+
+.start-create-button {
+  background: transparent;
+  color: var(--tg-theme-link-color, #3390ec);
+  border: 1px solid var(--tg-theme-link-color, #3390ec);
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.start-create-button:active {
+  transform: scale(0.95);
+  background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

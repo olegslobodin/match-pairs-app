@@ -1,0 +1,101 @@
+.game-header {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.header-top-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-level {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tg-theme-subtitle-text-color, #999);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.header-giveup {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+  color: var(--tg-theme-hint-color, #999);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header-stats {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.header-timer,
+.header-attempts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--tg-theme-text-color, #000);
+}
+
+.header-timer.danger {
+  color: var(--tg-theme-destructive-text-color, #e53935);
+  animation: pulse 1s infinite;
+}
+
+.header-icon {
+  font-size: 1.2rem;
+}
+
+.header-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--tg-theme-secondary-bg-color, #e0e0e0);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.header-progress-fill {
+  height: 100%;
+  background: var(--tg-theme-button-color, #3390ec);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.header-combo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tg-theme-link-color, #2a7de1);
+  animation: comboPopIn 0.3s ease;
+}
+
+@keyframes comboPopIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
