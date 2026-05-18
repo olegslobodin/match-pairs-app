@@ -20,6 +20,8 @@ export default function App() {
   const { showMainButton, hideMainButton, saveScore, loadScore, challengeFriends, canShare } = useTelegram();
   const [bestScore, setBestScore] = useState(null);
   const [savedGame, setSavedGame] = useState(null);
+  const [gameConfig, setGameConfig] = useState(null);
+  const [configLoading, setConfigLoading] = useState(true);
 
   // Re-render on language change
   useEffect(() => {
@@ -28,10 +30,13 @@ export default function App() {
     return () => window.removeEventListener('langchange', handler);
   }, []);
 
-  const gameConfig = useMemo(() => {
-    const config = parseGameConfig();
-    if (config?.lang) setLanguage(config.lang);
-    return config;
+  // Load config (async — may fetch from worker)
+  useEffect(() => {
+    parseGameConfig().then((config) => {
+      if (config?.lang) setLanguage(config.lang);
+      setGameConfig(config);
+      setConfigLoading(false);
+    });
   }, []);
 
   const levels = useMemo(
@@ -233,6 +238,10 @@ export default function App() {
   };
 
   const gameOverReason = timeLeft <= 0 ? 'time' : 'attempts';
+
+  if (configLoading) {
+    return <div className="loading-screen">⏳</div>;
+  }
 
   if (screen === 'start') {
     return (

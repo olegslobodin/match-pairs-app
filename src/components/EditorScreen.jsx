@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { t } from '../i18n';
-import { base64UrlEncode } from '../utils/secretKey';
+import { base64UrlEncode, CONFIG_API_URL } from '../utils/secretKey';
 import { PACK_NAMES, EMOJI_PACKS, MAX_PAIRS } from '../config/levels';
 import './EditorScreen.css';
+
+const BOT_LINK = 'https://t.me/card_clicker_bot/app';
 
 const DEFAULT_CONFIG = {
   keysSeparator: '-',
@@ -34,8 +36,8 @@ export default function EditorScreen({ onBack, initialConfig }) {
     return JSON.stringify(clean, null, 2);
   });
   const [isValid, setIsValid] = useState(true);
-  const [baseUrl] = useState(() => window.location.origin + window.location.pathname);
   const [generatedLink, setGeneratedLink] = useState('');
+  const [linkLoading, setLinkLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const debounceRef = useRef(null);
 
@@ -57,38 +59,49 @@ export default function EditorScreen({ onBack, initialConfig }) {
     setJsonText(JSON.stringify(clean, null, 2));
   }, []);
 
-  // Generate link from current config (with failed images filtered out)
-  const generateLink = useCallback((cfg, url, failed) => {
-    try {
-      if (!cfg.keys?.length || !cfg.keysSeparator) {
-        setIsValid(false);
-        setGeneratedLink('');
-        return;
-      }
-      setIsValid(true);
-      const clean = { ...cfg };
-      if (clean.customImages?.length) {
-        clean.customImages = clean.customImages.filter((u) => !failed.has(u));
-      }
-      if (!clean.customImages?.length) delete clean.customImages;
-      if (clean.cardStyle === 'fruits') delete clean.cardStyle;
-      const encoded = base64UrlEncode(JSON.stringify(clean));
-      const separator = url.includes('?') ? '&' : '?';
-      setGeneratedLink(`${url}${separator}config=${encoded}`);
-    } catch {
+  // Generate link: POST config to worker, get short ID, build t.me link
+  const generateLink = useCallback(async (cfg, failed) => {
+    if (!cfg.keys?.length || !cfg.keysSeparator) {
       setIsValid(false);
       setGeneratedLink('');
+      return;
     }
+    setIsValid(true);
+    const clean = { ...cfg };
+    if (clean.customImages?.length) {
+      clean.customImages = clean.customImages.filter((u) => !failed.has(u));
+    }
+    if (!clean.customImages?.length) delete clean.customImages;
+    if (clean.cardStyle === 'fruits') delete clean.cardStyle;
+
+    setLinkLoading(true);
+    try {
+      const res = await fetch(CONFIG_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(clean),
+      });
+      if (!res.ok) throw new Error('API error');
+      const { id } = await res.json();
+      setGeneratedLink(`${BOT_LINK}?startapp=${id}`);
+    } catch {
+      // Fallback: direct URL with base64 config
+      const encoded = base64UrlEncode(JSON.stringify(clean));
+      const baseUrl = window.location.origin + window.location.pathname;
+      const separator = baseUrl.includes('?') ? '&' : '?';
+      setGeneratedLink(`${baseUrl}${separator}config=${encoded}`);
+    }
+    setLinkLoading(false);
   }, []);
 
   // Debounced link generation
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
-      generateLink(config, baseUrl, failedImages);
-    }, 300);
+      generateLink(config, failedImages);
+    }, 600);
     return () => clearTimeout(debounceRef.current);
-  }, [config, baseUrl, generateLink, failedImages]);
+  }, [config, generateLink, failedImages]);
 
   // Form field handlers
   const updateField = (field, value) => {
@@ -308,7 +321,12 @@ export default function EditorScreen({ onBack, initialConfig }) {
       )}
 
       {/* Link output */}
-      {generatedLink && (
+      {linkLoading && (
+        <div className="editor-link-section">
+          <p className="editor-hint">⏳ {t('editorGenerating')}</p>
+        </div>
+      )}
+      {!linkLoading && generatedLink && (
         <div className="editor-link-section">
           <label className="editor-label">{t('editorLinkLabel')}</label>
           <div className="editor-link-box">

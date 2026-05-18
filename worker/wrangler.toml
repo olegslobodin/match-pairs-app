@@ -1,0 +1,7 @@
+name = "card-clicker-config"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[[kv_namespaces]]
+binding = "CONFIGS"
+id = "47fa02c6322b416abc2a5d9c9e5a4e09"
