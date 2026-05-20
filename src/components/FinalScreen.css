@@ -71,6 +71,9 @@
   padding: 14px 16px;
   width: 100%;
   word-break: break-all;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .key-field-text {
@@ -79,31 +82,52 @@
   font-weight: 600;
   color: var(--tg-theme-text-color, #000);
   line-height: 1.5;
+  flex: 1;
 }
 
 .key-field-copy {
-  background: var(--tg-theme-button-color, #3390ec);
-  color: var(--tg-theme-button-text-color, #fff);
+  background: none;
   border: none;
-  border-radius: 10px;
-  padding: 10px 24px;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 1.2rem;
   cursor: pointer;
-  transition: transform 0.15s ease;
-  min-width: 120px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
 }
 
 .key-field-copy:active {
-  transform: scale(0.95);
+  background: rgba(0, 0, 0, 0.08);
 }
 
 .final-restart-button {
   background: transparent;
   color: var(--tg-theme-link-color, #3390ec);
   border: none;
-  padding: 12px 24px;
-  font-size: 0.95rem;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.final-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.final-actions-sep {
+  color: var(--tg-theme-hint-color, #aaa);
+  font-size: 0.7rem;
+}
+
+.final-menu-button {
+  background: transparent;
+  color: var(--tg-theme-hint-color, #999);
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
 }

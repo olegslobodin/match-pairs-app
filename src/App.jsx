@@ -140,15 +140,9 @@ export default function App() {
 
   // MainButton management per screen
   useEffect(() => {
-    if (screen === 'level-complete' && currentLevel < totalLevels - 1) {
-      showMainButton(t('nextLevel'), handleLevelNext);
-    } else if (screen === 'finished') {
-      showMainButton(t('challengeFriends'), handleChallenge);
-    } else {
-      hideMainButton();
-    }
+    hideMainButton();
     return () => hideMainButton();
-  }, [screen, currentLevel, totalLevels]);
+  }, [screen]);
 
   // Sync game status to screen
   useEffect(() => {
@@ -351,8 +345,9 @@ export default function App() {
           keys={gameConfig.keys}
           successMessage={gameConfig.successMessage}
           onRestart={handleRestart}
+          onMainMenu={handleMainMenu}
           totalScore={score}
-          onChallenge={canShare ? handleChallenge : null}
+          onChallenge={handleChallenge}
         />
       </>
     );

@@ -33,15 +33,15 @@ function KeyField({ label, value }) {
       {label && <div className="key-field-label">{label}</div>}
       <div className="key-field-box">
         <span className="key-field-text">{value}</span>
+        <button className="key-field-copy" onClick={handleCopy} title="Copy">
+          {copied ? '✓' : '📋'}
+        </button>
       </div>
-      <button className="key-field-copy" onClick={handleCopy}>
-        {copied ? t('copiedButton') : t('copyButton')}
-      </button>
     </div>
   );
 }
 
-export default function FinalScreen({ keys, successMessage, onRestart, totalScore, onChallenge }) {
+export default function FinalScreen({ keys, successMessage, onRestart, onMainMenu, totalScore, onChallenge }) {
   // Big confetti burst on mount
   useEffect(() => {
     const duration = 2000;
@@ -76,9 +76,15 @@ export default function FinalScreen({ keys, successMessage, onRestart, totalScor
           {t('challengeFriends')}
         </button>
       )}
-      <button className="final-restart-button" onClick={onRestart}>
-        {t('playAgain')}
-      </button>
+      <div className="final-bottom-actions">
+        <button className="final-restart-button" onClick={onRestart}>
+          {t('playAgain')}
+        </button>
+        <span className="final-actions-sep">•</span>
+        <button className="final-menu-button" onClick={onMainMenu}>
+          {t('mainMenu')}
+        </button>
+      </div>
     </div>
   );
 }

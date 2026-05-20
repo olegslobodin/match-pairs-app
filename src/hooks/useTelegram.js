@@ -95,19 +95,27 @@ export function useTelegram() {
     });
   }, [tg, hasCloudStorage]);
 
-  // Share via inline query (requires version >= 6.2)
+  // Share via forwarding link or inline query
   const canShare = Boolean(
     tg?.switchInlineQuery && tg.version && parseFloat(tg.version) >= 6.2
   );
 
   const challengeFriends = useCallback((text) => {
-    if (!canShare) return false;
-    try {
-      tg.switchInlineQuery(text, ['users', 'groups']);
-      return true;
-    } catch {
-      return false;
+    if (canShare) {
+      try {
+        tg.switchInlineQuery(text, ['users', 'groups']);
+        return true;
+      } catch {}
     }
+    // Fallback: share via Telegram share URL
+    const shareText = encodeURIComponent(text);
+    const url = `https://t.me/share/url?text=${shareText}`;
+    try {
+      tg?.openTelegramLink?.(url);
+    } catch {
+      window.open(url, '_blank');
+    }
+    return true;
   }, [tg, canShare]);
 
   return {
