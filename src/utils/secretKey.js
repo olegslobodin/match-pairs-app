@@ -105,6 +105,7 @@ export async function parseGameConfig() {
     cardStyle: config.cardStyle || 'fruits',
     customImages: Array.isArray(config.customImages) ? config.customImages : [],
     sectors,
+    startParam: encoded,
   };
 }
 

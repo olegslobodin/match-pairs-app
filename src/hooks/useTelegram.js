@@ -100,20 +100,20 @@ export function useTelegram() {
     tg?.switchInlineQuery && tg.version && parseFloat(tg.version) >= 6.2
   );
 
-  const challengeFriends = useCallback((text) => {
+  const challengeFriends = useCallback((text, url) => {
     if (canShare) {
       try {
         tg.switchInlineQuery(text, ['users', 'groups']);
         return true;
       } catch {}
     }
-    // Fallback: share via Telegram share URL
-    const shareText = encodeURIComponent(text);
-    const url = `https://t.me/share/url?text=${shareText}`;
+    // Fallback: share via Telegram share URL with game link
+    const message = url ? text + '\n' + url : text;
+    const shareUrl = `https://t.me/share/url?text=${encodeURIComponent(message)}`;
     try {
-      tg?.openTelegramLink?.(url);
+      tg?.openTelegramLink?.(shareUrl);
     } catch {
-      window.open(url, '_blank');
+      window.open(shareUrl, '_blank');
     }
     return true;
   }, [tg, canShare]);

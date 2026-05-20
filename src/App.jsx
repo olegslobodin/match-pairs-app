@@ -227,8 +227,11 @@ export default function App() {
   };
 
   const handleChallenge = () => {
-    const text = t('totalScore', score);
-    challengeFriends(text);
+    const gameLink = gameConfig?.startParam
+      ? `https://t.me/card_clicker_bot/app?startapp=${gameConfig.startParam}`
+      : null;
+    const text = t('challengeText', score);
+    challengeFriends(text, gameLink);
   };
 
   const gameOverReason = timeLeft <= 0 ? 'time' : 'attempts';

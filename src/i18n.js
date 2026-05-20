@@ -49,6 +49,7 @@ const translations = {
     copiedButton: '✓ Copied!',
     keyLabel: (idx) => `Key ${idx}`,
     totalScore: (score) => `Total Score: ${score}`,
+    challengeText: (score) => `\u{1F3C6} I scored ${score} pts in Card Clicker! Can you beat me?`,
     challengeFriends: '🏆 Challenge Friends',
 
     // Editor
@@ -136,6 +137,7 @@ const translations = {
     copiedButton: '✓ Скопировано!',
     keyLabel: (idx) => `Ключ ${idx}`,
     totalScore: (score) => `Итого очков: ${score}`,
+    challengeText: (score) => `🏆 Мой счёт ${score} очков в Card Clicker! Сможешь побить?`,
     challengeFriends: '🏆 Бросить вызов друзьям',
 
     // Editor
